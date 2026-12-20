@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>BMI Calculator</h1>
+    <p class="subtitle">Enter your weight in kilograms and your height in metres.</p>
+
+    <!-- novalidate: validation is done by the server -->
+    <form id="bmi-form" novalidate>
+      <div class="field">
+        <label for="weight">Weight (kg)</label>
+        <input id="weight" name="weight" type="number" inputmode="decimal" step="any" placeholder="e.g. 70" autocomplete="off" required>
+      </div>
+
+      <div class="field">
+        <label for="height">Height (m)</label>
+        <input id="height" name="height" type="number" inputmode="decimal" step="any" placeholder="e.g. 1.75" autocomplete="off" required>
+      </div>
+
+      <button id="submit-btn" type="submit">Calculate BMI</button>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" class="result" role="status" aria-live="polite" hidden>
+      <p class="result-label">Your BMI</p>
+      <p id="result-value" class="result-value"></p>
+      <p id="result-category" class="result-category"></p>
+    </section>
+
+    <ul class="legend" aria-label="BMI categories">
+      <li><span class="dot dot-underweight"></span>Underweight &lt; 18.5</li>
+      <li><span class="dot dot-normal"></span>Normal 18.5 – 24.9</li>
+      <li><span class="dot dot-overweight"></span>Overweight 25 – 29.9</li>
+      <li><span class="dot dot-obese"></span>Obese &ge; 30</li>
+    </ul>
+  </main>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
